@@ -10,3 +10,5 @@ Final-year Integrated MCA student at LJ University, Ahmedabad · MERN Stack Deve
 - **[TurfX](https://github.com/SafdarAliRajpura/Responsive-Turf-Booking-Site)**: turf booking and tournament platform with Razorpay payments (React + [Express/MongoDB API](https://github.com/SafdarAliRajpura/Mern-Backend))
 
 **Tools:** JavaScript · TypeScript · Python · React · Next.js · Tailwind · Node/Express · FastAPI · MongoDB · MySQL · LangChain · RAG
+
+**Reach me:** [LinkedIn](https://www.linkedin.com/in/safdarrajpura/)
