@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-label="Safdar Ali Rajpura: full-stack developer building AI-powered web apps">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1117"/>
+      <stop offset="1" stop-color="#131a2a"/>
+    </linearGradient>
+    <linearGradient id="grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="0.5" stop-color="#a78bfa"/>
+      <stop offset="1" stop-color="#f472b6"/>
+    </linearGradient>
+    <radialGradient id="blobA" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#6d28d9" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#6d28d9" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="blobB" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#0891b2" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#0891b2" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#30363d" stroke-width="1" stroke-opacity="0.35"/>
+    </pattern>
+    <clipPath id="frame"><rect width="1200" height="320" rx="18"/></clipPath>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <style>
+      .title { font: 800 54px 'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif; fill: #f0f6fc; letter-spacing: -1px; }
+      .hello { font: 600 22px 'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif; fill: #8b949e; }
+      .role  { font: 500 24px 'Cascadia Code', 'Consolas', 'SFMono-Regular', 'Menlo', 'DejaVu Sans Mono', monospace; fill: url(#grad); }
+      .prompt{ font: 500 24px 'Cascadia Code', 'Consolas', 'SFMono-Regular', 'Menlo', 'DejaVu Sans Mono', monospace; fill: #3fb950; }
+      .chip  { font: 600 15px 'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif; fill: #c9d1d9; }
+
+      .blobA { animation: driftA 14s ease-in-out infinite alternate; }
+      .blobB { animation: driftB 18s ease-in-out infinite alternate; }
+      @keyframes driftA { from { transform: translate(0px, 0px); } to { transform: translate(120px, 40px); } }
+      @keyframes driftB { from { transform: translate(0px, 0px); } to { transform: translate(-140px, -30px); } }
+
+      .rise { animation: rise 0.9s ease-out both; }
+      .d1 { animation-delay: 0.1s; } .d2 { animation-delay: 0.35s; } .d3 { animation-delay: 0.6s; } .d4 { animation-delay: 0.85s; }
+      @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+      /* three roles typed in turn: each one types, holds, then clears */
+      .r2, .r3 { opacity: 0; }
+      .r1 { animation: show1 12s infinite; }
+      .r2 { animation: show2 12s infinite; }
+      .r3 { animation: show3 12s infinite; }
+      @keyframes show1 { 0%, 32% { opacity: 1; } 33.3%, 100% { opacity: 0; } }
+      @keyframes show2 { 0%, 33.3% { opacity: 0; } 33.4%, 65.6% { opacity: 1; } 66.6%, 100% { opacity: 0; } }
+      @keyframes show3 { 0%, 66.6% { opacity: 0; } 66.7%, 99% { opacity: 1; } 100% { opacity: 0; } }
+      .cursor { animation: blink 1s steps(1) infinite; }
+      @keyframes blink { 50% { opacity: 0; } }
+
+      .flow { stroke-dasharray: 6 10; animation: flow 1.6s linear infinite; }
+      @keyframes flow { to { stroke-dashoffset: -32; } }
+      .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 2.4s ease-in-out infinite; }
+      .p2 { animation-delay: 0.4s; } .p3 { animation-delay: 0.8s; } .p4 { animation-delay: 1.2s; } .p5 { animation-delay: 1.6s; } .p6 { animation-delay: 2s; }
+      @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 0.85; } 50% { transform: scale(1.35); opacity: 1; } }
+      .float { animation: float 6s ease-in-out infinite; }
+      @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } .rise, .r1 { opacity: 1; } .r2, .r3 { opacity: 0; } }
+    </style>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <rect width="1200" height="320" fill="url(#bg)"/>
+    <rect width="1200" height="320" fill="url(#grid)"/>
+    <ellipse class="blobA" cx="760" cy="90" rx="320" ry="200" fill="url(#blobA)"/>
+    <ellipse class="blobB" cx="1050" cy="260" rx="300" ry="190" fill="url(#blobB)"/>
+
+    <!-- Left: text -->
+    <text class="hello rise d1" x="64" y="92">Hi there, I'm</text>
+    <text class="title rise d2" x="62" y="152">Safdar Ali Rajpura</text>
+
+    <g class="rise d3">
+      <text class="prompt" x="64" y="206">&gt;</text>
+      <g class="r1">
+        <clipPath id="tc1"><rect x="92" y="178" height="38" width="534.6"><animate attributeName="width" values="0.0;14.4;28.9;43.3;57.8;72.2;86.7;101.1;115.6;130.0;144.5;158.9;173.4;187.8;202.3;216.8;231.2;245.6;260.1;274.6;289.0;303.4;317.9;332.3;346.8;361.2;375.7;390.1;404.6;419.0;433.5;447.9;462.4;476.8;491.3;505.8;520.2;534.6;534.6;534.6;534.6;534.6;534.6;534.6;534.6;534.6;534.6;534.6;534.6;534.6;534.6;534.6;534.6;534.6;534.6;534.6;534.6;534.6;534.6;534.6;534.6;534.6;534.6;534.6;534.6;534.6;534.6;0" keyTimes="0.0;0.0149;0.0299;0.0448;0.0597;0.0746;0.0896;0.1045;0.1194;0.1343;0.1493;0.1642;0.1791;0.194;0.209;0.2239;0.2388;0.2537;0.2687;0.2836;0.2985;0.3134;0.3284;0.3433;0.3582;0.3731;0.3881;0.403;0.4179;0.4328;0.4478;0.4627;0.4776;0.4925;0.5075;0.5224;0.5373;0.5522;0.5672;0.5821;0.597;0.6119;0.6269;0.6418;0.6567;0.6716;0.6866;0.7015;0.7164;0.7313;0.7463;0.7612;0.7761;0.791;0.806;0.8209;0.8358;0.8507;0.8657;0.8806;0.8955;0.9104;0.9254;0.9403;0.9552;0.9701;0.9851;1.0" calcMode="discrete" dur="4s" repeatCount="indefinite"/></rect></clipPath>
+        <text class="role" x="92" y="206" textLength="534.6" lengthAdjust="spacingAndGlyphs" clip-path="url(#tc1)">Full-stack developer · MERN + Next.js</text>
+        <rect class="cursor" x="629.6" y="185" width="12" height="26" fill="#22d3ee" opacity="0.9"><animate attributeName="x" values="95.0;109.4;123.9;138.3;152.8;167.2;181.7;196.1;210.6;225.0;239.5;253.9;268.4;282.8;297.3;311.8;326.2;340.6;355.1;369.6;384.0;398.4;412.9;427.3;441.8;456.2;470.7;485.1;499.6;514.0;528.5;542.9;557.4;571.8;586.3;600.8;615.2;629.6;629.6;629.6;629.6;629.6;629.6;629.6;629.6;629.6;629.6;629.6;629.6;629.6;629.6;629.6;629.6;629.6;629.6;629.6;629.6;629.6;629.6;629.6;629.6;629.6;629.6;629.6;629.6;629.6;629.6;95" keyTimes="0.0;0.0149;0.0299;0.0448;0.0597;0.0746;0.0896;0.1045;0.1194;0.1343;0.1493;0.1642;0.1791;0.194;0.209;0.2239;0.2388;0.2537;0.2687;0.2836;0.2985;0.3134;0.3284;0.3433;0.3582;0.3731;0.3881;0.403;0.4179;0.4328;0.4478;0.4627;0.4776;0.4925;0.5075;0.5224;0.5373;0.5522;0.5672;0.5821;0.597;0.6119;0.6269;0.6418;0.6567;0.6716;0.6866;0.7015;0.7164;0.7313;0.7463;0.7612;0.7761;0.791;0.806;0.8209;0.8358;0.8507;0.8657;0.8806;0.8955;0.9104;0.9254;0.9403;0.9552;0.9701;0.9851;1.0" calcMode="discrete" dur="4s" repeatCount="indefinite"/></rect>
+      </g>
+      <g class="r2">
+        <clipPath id="tc2"><rect x="92" y="178" height="38" width="404.6"><animate attributeName="width" values="0.0;14.4;28.9;43.3;57.8;72.2;86.7;101.1;115.6;130.0;144.5;158.9;173.4;187.8;202.3;216.8;231.2;245.6;260.1;274.6;289.0;303.4;317.9;332.3;346.8;361.2;375.7;390.1;404.6;404.6;404.6;404.6;404.6;404.6;404.6;404.6;404.6;404.6;404.6;404.6;404.6;404.6;404.6;404.6;404.6;404.6;404.6;404.6;404.6;404.6;404.6;0" keyTimes="0.0;0.0196;0.0392;0.0588;0.0784;0.098;0.1176;0.1373;0.1569;0.1765;0.1961;0.2157;0.2353;0.2549;0.2745;0.2941;0.3137;0.3333;0.3529;0.3725;0.3922;0.4118;0.4314;0.451;0.4706;0.4902;0.5098;0.5294;0.549;0.5686;0.5882;0.6078;0.6275;0.6471;0.6667;0.6863;0.7059;0.7255;0.7451;0.7647;0.7843;0.8039;0.8235;0.8431;0.8627;0.8824;0.902;0.9216;0.9412;0.9608;0.9804;1.0" calcMode="discrete" dur="4s" repeatCount="indefinite"/></rect></clipPath>
+        <text class="role" x="92" y="206" textLength="404.6" lengthAdjust="spacingAndGlyphs" clip-path="url(#tc2)">Building AI-powered web apps</text>
+        <rect class="cursor" x="499.6" y="185" width="12" height="26" fill="#22d3ee" opacity="0.9"><animate attributeName="x" values="95.0;109.4;123.9;138.3;152.8;167.2;181.7;196.1;210.6;225.0;239.5;253.9;268.4;282.8;297.3;311.8;326.2;340.6;355.1;369.6;384.0;398.4;412.9;427.3;441.8;456.2;470.7;485.1;499.6;499.6;499.6;499.6;499.6;499.6;499.6;499.6;499.6;499.6;499.6;499.6;499.6;499.6;499.6;499.6;499.6;499.6;499.6;499.6;499.6;499.6;499.6;95" keyTimes="0.0;0.0196;0.0392;0.0588;0.0784;0.098;0.1176;0.1373;0.1569;0.1765;0.1961;0.2157;0.2353;0.2549;0.2745;0.2941;0.3137;0.3333;0.3529;0.3725;0.3922;0.4118;0.4314;0.451;0.4706;0.4902;0.5098;0.5294;0.549;0.5686;0.5882;0.6078;0.6275;0.6471;0.6667;0.6863;0.7059;0.7255;0.7451;0.7647;0.7843;0.8039;0.8235;0.8431;0.8627;0.8824;0.902;0.9216;0.9412;0.9608;0.9804;1.0" calcMode="discrete" dur="4s" repeatCount="indefinite"/></rect>
+      </g>
+      <g class="r3">
+        <clipPath id="tc3"><rect x="92" y="178" height="38" width="476.8"><animate attributeName="width" values="0.0;14.4;28.9;43.3;57.8;72.2;86.7;101.1;115.6;130.0;144.5;158.9;173.4;187.8;202.3;216.8;231.2;245.6;260.1;274.6;289.0;303.4;317.9;332.3;346.8;361.2;375.7;390.1;404.6;419.0;433.5;447.9;462.4;476.8;476.8;476.8;476.8;476.8;476.8;476.8;476.8;476.8;476.8;476.8;476.8;476.8;476.8;476.8;476.8;476.8;476.8;476.8;476.8;476.8;476.8;476.8;476.8;476.8;476.8;476.8;0" keyTimes="0.0;0.0167;0.0333;0.05;0.0667;0.0833;0.1;0.1167;0.1333;0.15;0.1667;0.1833;0.2;0.2167;0.2333;0.25;0.2667;0.2833;0.3;0.3167;0.3333;0.35;0.3667;0.3833;0.4;0.4167;0.4333;0.45;0.4667;0.4833;0.5;0.5167;0.5333;0.55;0.5667;0.5833;0.6;0.6167;0.6333;0.65;0.6667;0.6833;0.7;0.7167;0.7333;0.75;0.7667;0.7833;0.8;0.8167;0.8333;0.85;0.8667;0.8833;0.9;0.9167;0.9333;0.95;0.9667;0.9833;1.0" calcMode="discrete" dur="4s" repeatCount="indefinite"/></rect></clipPath>
+        <text class="role" x="92" y="206" textLength="476.8" lengthAdjust="spacingAndGlyphs" clip-path="url(#tc3)">RAG · LangChain · FastAPI · React</text>
+        <rect class="cursor" x="571.8" y="185" width="12" height="26" fill="#22d3ee" opacity="0.9"><animate attributeName="x" values="95.0;109.4;123.9;138.3;152.8;167.2;181.7;196.1;210.6;225.0;239.5;253.9;268.4;282.8;297.3;311.8;326.2;340.6;355.1;369.6;384.0;398.4;412.9;427.3;441.8;456.2;470.7;485.1;499.6;514.0;528.5;542.9;557.4;571.8;571.8;571.8;571.8;571.8;571.8;571.8;571.8;571.8;571.8;571.8;571.8;571.8;571.8;571.8;571.8;571.8;571.8;571.8;571.8;571.8;571.8;571.8;571.8;571.8;571.8;571.8;95" keyTimes="0.0;0.0167;0.0333;0.05;0.0667;0.0833;0.1;0.1167;0.1333;0.15;0.1667;0.1833;0.2;0.2167;0.2333;0.25;0.2667;0.2833;0.3;0.3167;0.3333;0.35;0.3667;0.3833;0.4;0.4167;0.4333;0.45;0.4667;0.4833;0.5;0.5167;0.5333;0.55;0.5667;0.5833;0.6;0.6167;0.6333;0.65;0.6667;0.6833;0.7;0.7167;0.7333;0.75;0.7667;0.7833;0.8;0.8167;0.8333;0.85;0.8667;0.8833;0.9;0.9167;0.9333;0.95;0.9667;0.9833;1.0" calcMode="discrete" dur="4s" repeatCount="indefinite"/></rect>
+      </g>
+    </g>
+
+    <!-- tech chips -->
+    <g class="rise d4" transform="translate(64 240)">
+      <rect x="0" y="0" width="92" height="32" rx="16" fill="#161b22" stroke="#30363d"/><text class="chip" x="46" y="21" text-anchor="middle">React</text>
+      <rect x="104" y="0" width="100" height="32" rx="16" fill="#161b22" stroke="#30363d"/><text class="chip" x="154" y="21" text-anchor="middle">Next.js</text>
+      <rect x="216" y="0" width="100" height="32" rx="16" fill="#161b22" stroke="#30363d"/><text class="chip" x="266" y="21" text-anchor="middle">Node.js</text>
+      <rect x="328" y="0" width="104" height="32" rx="16" fill="#161b22" stroke="#30363d"/><text class="chip" x="380" y="21" text-anchor="middle">FastAPI</text>
+      <rect x="444" y="0" width="120" height="32" rx="16" fill="#161b22" stroke="#30363d"/><text class="chip" x="504" y="21" text-anchor="middle">LangChain</text>
+    </g>
+
+    <!-- Right: neural network with data flowing -->
+    <g class="float" transform="translate(830 40)">
+      <g stroke="url(#grad)" stroke-width="2" fill="none" stroke-opacity="0.75">
+        <path class="flow" d="M20 50 L150 30"/><path class="flow" d="M20 50 L150 120"/><path class="flow" d="M20 50 L150 210"/>
+        <path class="flow" d="M20 140 L150 30"/><path class="flow" d="M20 140 L150 120"/><path class="flow" d="M20 140 L150 210"/>
+        <path class="flow" d="M20 230 L150 30"/><path class="flow" d="M20 230 L150 120"/><path class="flow" d="M20 230 L150 210"/>
+        <path class="flow" d="M150 30 L280 75"/><path class="flow" d="M150 120 L280 75"/><path class="flow" d="M150 210 L280 75"/>
+        <path class="flow" d="M150 30 L280 185"/><path class="flow" d="M150 120 L280 185"/><path class="flow" d="M150 210 L280 185"/>
+      </g>
+      <g filter="url(#glow)">
+        <circle class="pulse" cx="20" cy="50" r="10" fill="#22d3ee"/>
+        <circle class="pulse p2" cx="20" cy="140" r="10" fill="#22d3ee"/>
+        <circle class="pulse p3" cx="20" cy="230" r="10" fill="#22d3ee"/>
+        <circle class="pulse p4" cx="150" cy="30" r="12" fill="#a78bfa"/>
+        <circle class="pulse p5" cx="150" cy="120" r="12" fill="#a78bfa"/>
+        <circle class="pulse p6" cx="150" cy="210" r="12" fill="#a78bfa"/>
+        <circle class="pulse p2" cx="280" cy="75" r="14" fill="#f472b6"/>
+        <circle class="pulse p4" cx="280" cy="185" r="14" fill="#f472b6"/>
+      </g>
+    </g>
+  </g>
+  <rect x="0.5" y="0.5" width="1199" height="319" rx="18" fill="none" stroke="#30363d"/>
+</svg>

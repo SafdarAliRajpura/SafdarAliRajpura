@@ -1,4 +1,4 @@
-## Hi, I'm Safdar Ali Rajpura 👋
+<img src="assets/banner.svg" alt="Hi there, I'm Safdar Ali Rajpura: full-stack developer building AI-powered web apps" width="100%">
 
 Full-stack developer (MERN + Next.js) who builds AI-powered web apps.
 Final-year Integrated MCA student at LJ University, Ahmedabad · MERN Stack Developer Intern at Brainy Beam.
