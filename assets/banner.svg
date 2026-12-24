@@ -93,16 +93,16 @@
     </g>
 
     <!-- tech chips -->
-    <g class="rise d4" transform="translate(64 240)">
+    <g transform="translate(64 240)"><g class="rise d4">
       <rect x="0" y="0" width="92" height="32" rx="16" fill="#161b22" stroke="#30363d"/><text class="chip" x="46" y="21" text-anchor="middle">React</text>
       <rect x="104" y="0" width="100" height="32" rx="16" fill="#161b22" stroke="#30363d"/><text class="chip" x="154" y="21" text-anchor="middle">Next.js</text>
       <rect x="216" y="0" width="100" height="32" rx="16" fill="#161b22" stroke="#30363d"/><text class="chip" x="266" y="21" text-anchor="middle">Node.js</text>
       <rect x="328" y="0" width="104" height="32" rx="16" fill="#161b22" stroke="#30363d"/><text class="chip" x="380" y="21" text-anchor="middle">FastAPI</text>
       <rect x="444" y="0" width="120" height="32" rx="16" fill="#161b22" stroke="#30363d"/><text class="chip" x="504" y="21" text-anchor="middle">LangChain</text>
-    </g>
+    </g></g>
 
     <!-- Right: neural network with data flowing -->
-    <g class="float" transform="translate(830 40)">
+    <g transform="translate(830 40)"><g class="float">
       <g stroke="url(#grad)" stroke-width="2" fill="none" stroke-opacity="0.75">
         <path class="flow" d="M20 50 L150 30"/><path class="flow" d="M20 50 L150 120"/><path class="flow" d="M20 50 L150 210"/>
         <path class="flow" d="M20 140 L150 30"/><path class="flow" d="M20 140 L150 120"/><path class="flow" d="M20 140 L150 210"/>
@@ -120,7 +120,7 @@
         <circle class="pulse p2" cx="280" cy="75" r="14" fill="#f472b6"/>
         <circle class="pulse p4" cx="280" cy="185" r="14" fill="#f472b6"/>
       </g>
-    </g>
+    </g></g>
   </g>
   <rect x="0.5" y="0.5" width="1199" height="319" rx="18" fill="none" stroke="#30363d"/>
 </svg>
