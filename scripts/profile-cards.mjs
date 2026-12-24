@@ -194,8 +194,25 @@ function langsCard(s) {
         })
         .join("\n  ")
     : `<text class="lb" x="28" y="140">No public code yet</text>`;
+  // with only a few languages there's room for the overall mix as one bar
+  let mix = "";
+  if (s.top.length && s.top.length <= 4) {
+    const full = W - 56;
+    const sum = s.top.reduce((n, l) => n + l.pct, 0);
+    let x = 28;
+    const segs = s.top.map((l) => {
+      const w = (full * l.pct) / sum;
+      const seg = `<rect x="${x.toFixed(1)}" y="0" width="${w.toFixed(1)}" height="10" fill="${l.color}"/>`;
+      x += w;
+      return seg;
+    }).join("");
+    mix = `
+  <clipPath id="mixclip"><rect x="28" y="0" width="${full}" height="10" rx="5"><set attributeName="width" to="0" begin="0s"/><animate attributeName="width" from="0" to="${full}" dur="1.4s" begin="0.6s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.3 0 0.2 1"/></rect></clipPath>
+  <g transform="translate(0 200)"><rect x="28" y="0" width="${full}" height="10" rx="5" fill="#21262d"/><g clip-path="url(#mixclip)">${segs}</g></g>
+  <text class="up" x="28" y="234">across ${s.repos} public ${s.repos === 1 ? "repo" : "repos"}</text>`;
+  }
   const label = `Most used languages across public repositories: ${s.top.map((l) => `${l.name} ${l.pct.toFixed(1)}%`).join(", ")}.`;
-  return frame({ label, title: "Most used languages", body });
+  return frame({ label, title: "Most used languages", body: body + mix });
 }
 
 const data = await load();
