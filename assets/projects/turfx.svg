@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="260" viewBox="0 0 480 260" role="img" aria-label="TurfX: Book sports turfs, pay with Razorpay, get a QR entry pass and run knockout tournaments, with tools for venue partners. Built with React, Tailwind, Express, MongoDB, Razorpay.">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1117"/><stop offset="1" stop-color="#131a2a"/></linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#3fb950" stop-opacity="0.28"/><stop offset="1" stop-color="#3fb950" stop-opacity="0"/></radialGradient>
+    <clipPath id="frame"><rect width="480" height="260" rx="18"/></clipPath>
+    <style>
+      .ti { font: 800 26px 'Segoe UI', 'Inter', -apple-system, 'Helvetica Neue', Arial, sans-serif; fill: #f0f6fc; letter-spacing: -0.3px; }
+      .su { font: 500 13px 'Cascadia Code', 'Consolas', 'SFMono-Regular', 'Menlo', 'DejaVu Sans Mono', monospace; fill: #3fb950; }
+      .d  { font: 400 16px 'Segoe UI', 'Inter', -apple-system, 'Helvetica Neue', Arial, sans-serif; fill: #c9d1d9; }
+      .c  { font: 600 13px 'Segoe UI', 'Inter', -apple-system, 'Helvetica Neue', Arial, sans-serif; fill: #c9d1d9; }
+      .p  { font: 700 12px 'Segoe UI', 'Inter', -apple-system, 'Helvetica Neue', Arial, sans-serif; fill: #22d3ee; letter-spacing: 1.2px; }
+      .rise { animation: rise 0.8s ease-out both; }
+      .r2 { animation-delay: 0.15s; } .r3 { animation-delay: 0.3s; }
+      @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+      @media (prefers-reduced-motion: reduce) { .rise { animation: none; } }
+    </style>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="480" height="260" fill="url(#bg)"/>
+    <circle cx="440" cy="20" r="170" fill="url(#glow)">
+      <animate attributeName="opacity" values="0.6;1;0.6" dur="6s" begin="-5.2s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+  <rect x="1" y="1" width="478" height="258" rx="17" fill="none" stroke="#30363d" stroke-width="1.5"/>
+  <rect x="2" y="2" width="476" height="256" rx="16" fill="none" stroke="#3fb950" stroke-width="2" stroke-linecap="round" opacity="0.35" stroke-dasharray="190 1246.5" stroke-dashoffset="0">
+    <animate attributeName="stroke-dashoffset" from="0" to="-1436.5" dur="7s" begin="-5.2s" repeatCount="indefinite"/>
+  </rect>
+  <rect x="2" y="2" width="476" height="256" rx="16" fill="none" stroke="#3fb950" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="46 1390.5" stroke-dashoffset="-144">
+    <animate attributeName="stroke-dashoffset" from="-144" to="-1580.5" dur="7s" begin="-5.2s" repeatCount="indefinite"/>
+  </rect>
+  <g class="rise">
+    <rect x="28" y="28" width="52" height="52" rx="13" fill="#3fb950" fill-opacity="0.12" stroke="#3fb950" stroke-opacity="0.4"/>
+    <ellipse cx="54" cy="70" rx="9" ry="2.5" fill="#000" opacity="0.45">
+        <animate attributeName="rx" values="9;5;9" dur="1.2s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1"/>
+      </ellipse>
+      <g>
+        <animateTransform attributeName="transform" type="translate" values="0 2;0 -8;0 2" dur="1.2s" repeatCount="indefinite" calcMode="spline" keySplines="0.2 0.6 0.4 1;0.6 0 0.8 0.4"/>
+        <circle cx="54" cy="54" r="12" fill="#f0f6fc"/>
+        <path d="M54 49 L58.8 52.5 L57 58 L51 58 L49.2 52.5 Z" fill="#0d1117"/>
+        <path d="M54 49 V43 M58.8 52.5 L64.5 50.5 M57 58 L60.5 63 M51 58 L47.5 63 M49.2 52.5 L43.5 50.5" stroke="#0d1117" stroke-width="1.6"/>
+        <circle cx="54" cy="54" r="12" fill="none" stroke="#3fb950" stroke-width="1.5"/>
+      </g>
+    <text class="ti" x="96" y="55">TurfX</text>
+    <text class="su" x="97" y="77">turf booking &amp; tournaments</text>
+    <rect x="325.3" y="30" width="126.7" height="24" rx="12" fill="#22d3ee" fill-opacity="0.12" stroke="#22d3ee" stroke-opacity="0.45"/>
+    <circle cx="339.3" cy="42" r="3.5" fill="#22d3ee"/>
+    <circle cx="339.3" cy="42" r="3.5" fill="none" stroke="#22d3ee" stroke-width="1.5" opacity="0">
+      <animate attributeName="r" values="3.5;9" dur="1.8s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.8;0" dur="1.8s" repeatCount="indefinite"/>
+    </circle>
+    <text class="p" x="350.3" y="46.5">FULL STACK</text>
+  </g>
+  <g class="rise r2"><text class="d" x="28" y="120">Book sports turfs, pay with Razorpay, get a QR entry</text><text class="d" x="28" y="143">pass and run knockout tournaments, with tools for</text><text class="d" x="28" y="166">venue partners.</text></g>
+  <g class="rise r3"><rect x="28.0" y="200" width="59.5" height="28" rx="14" fill="#161b22" stroke="#30363d"/><text class="c" x="57.8" y="219" text-anchor="middle">React</text><rect x="94.5" y="200" width="77.9" height="28" rx="14" fill="#161b22" stroke="#30363d"/><text class="c" x="133.5" y="219" text-anchor="middle">Tailwind</text><rect x="179.4" y="200" width="75.3" height="28" rx="14" fill="#161b22" stroke="#30363d"/><text class="c" x="217.1" y="219" text-anchor="middle">Express</text><rect x="261.7" y="200" width="88.1" height="28" rx="14" fill="#161b22" stroke="#30363d"/><text class="c" x="305.7" y="219" text-anchor="middle">MongoDB</text><rect x="356.8" y="200" width="85.8" height="28" rx="14" fill="#161b22" stroke="#30363d"/><text class="c" x="399.7" y="219" text-anchor="middle">Razorpay</text></g>
+</svg>
