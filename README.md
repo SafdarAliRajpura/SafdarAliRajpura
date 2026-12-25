@@ -3,9 +3,9 @@
 <img src="assets/about.svg" alt="Terminal: Safdar Ali Rajpura, full-stack developer in Ahmedabad, India. Final-year Integrated MCA at LJ University and MERN Stack Developer Intern at Brainy Beam, currently rebuilding HireNGO there. Stack: React, Next.js, Node, Express, FastAPI, MongoDB, LangChain, RAG. Open to full-time roles (2027), internships, freelance and open source. Off hours: gym, football, CS2." width="100%">
 
 <p align="center">
-  <a href="mailto:hbrajpura110@gmail.com?subject=Let%27s%20work%20together"><img src="assets/buttons/hire.svg" alt="Hire me: hbrajpura110@gmail.com" width="290"></a>
+  <a href="mailto:hbrajpura110@gmail.com?subject=Let%27s%20work%20together"><img src="assets/buttons/hire.svg" alt="Hire me: hbrajpura110@gmail.com" width="250"></a>
   &nbsp;
-  <a href="https://www.linkedin.com/in/safdarrajpura/"><img src="assets/buttons/linkedin.svg" alt="Let's connect on LinkedIn" width="290"></a>
+  <a href="https://www.linkedin.com/in/safdarrajpura/"><img src="assets/buttons/linkedin.svg" alt="Let's connect on LinkedIn" width="250"></a>
 </p>
 
 <img src="assets/headings/projects.svg" alt="Featured projects" width="100%">
@@ -20,10 +20,10 @@
 <img src="assets/headings/previews.svg" alt="See them in action" width="100%">
 
 <p align="center">
-  <a href="https://artbid-tau.vercel.app"><img src="assets/previews/artbid.gif" alt="ArtBid demo: the spotlit gallery, the WebGL 3D gallery and a live auction countdown" width="49%"></a>
-  <a href="https://github.com/SafdarAliRajpura/explainit"><img src="assets/previews/explainit.gif" alt="ExplainIT demo: typing a topic and getting a 3-panel comic explainer" width="49%"></a>
-  <a href="https://hirengo.onrender.com"><img src="assets/previews/hirengo.gif" alt="HireNGO home page switching between dark and light themes" width="49%"></a>
-  <a href="https://github.com/SafdarAliRajpura/Responsive-Turf-Booking-Site"><img src="assets/previews/turfx.gif" alt="TurfX demo: finding a turf, picking a slot and planning a match" width="49%"></a>
+  <a href="https://artbid-tau.vercel.app"><img src="assets/demos/artbid.gif" alt="ArtBid demo: the spotlit gallery, the WebGL 3D gallery and a live auction countdown" width="49%"></a>
+  <a href="https://github.com/SafdarAliRajpura/explainit"><img src="assets/demos/explainit.gif" alt="ExplainIT demo: typing a topic and getting a 3-panel comic explainer" width="49%"></a>
+  <a href="https://hirengo.onrender.com"><img src="assets/demos/hirengo.gif" alt="HireNGO home page switching between dark and light themes" width="49%"></a>
+  <a href="https://github.com/SafdarAliRajpura/Responsive-Turf-Booking-Site"><img src="assets/demos/turfx.gif" alt="TurfX demo: finding a turf, picking a slot and planning a match" width="49%"></a>
 </p>
 
 <p align="center">
