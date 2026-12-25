@@ -252,9 +252,12 @@ function recentActivity(data, limit = 6) {
   if (!a) return [];
   const items = [];
   const prTitles = new Set();
+  const prMerges = new Map();
   for (const p of a.pullRequests.nodes) {
     if (!p.mergedAt || p.repository.isPrivate || EXCLUDE_REPOS.has(p.repository.name.toLowerCase())) continue;
     prTitles.add(`${p.repository.name}\n${norm(p.title)}`);
+    if (!prMerges.has(p.repository.name)) prMerges.set(p.repository.name, []);
+    prMerges.get(p.repository.name).push(Date.parse(p.mergedAt));
     items.push({ kind: "pr", repo: p.repository.name, text: p.title, date: p.mergedAt });
   }
   for (const r of a.repositories.nodes) {
@@ -264,6 +267,9 @@ function recentActivity(data, limit = 6) {
       if (prTitles.has(`${r.name}\n${norm(c.messageHeadline)}`)) continue;
       // commits that came in through a pull request are already shown as that PR
       if (c.associatedPullRequests?.totalCount > 0 || /\(#\d+\)$/.test(c.messageHeadline)) continue;
+      // a commit made shortly before a PR merged in the same repo almost always belongs to it
+      const t = Date.parse(c.committedDate);
+      if ((prMerges.get(r.name) ?? []).some((m) => m >= t && m - t <= 6 * 3600000)) continue;
       items.push({ kind: "commit", repo: r.name, text: c.messageHeadline, date: c.committedDate });
     }
   }
