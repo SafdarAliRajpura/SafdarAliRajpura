@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="120" viewBox="0 0 560 120" role="img" aria-label="Hire me: hbrajpura110@gmail.com">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1117"/><stop offset="1" stop-color="#131a2a"/></linearGradient>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22d3ee"/><stop offset="0.5" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472b6"/></linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <clipPath id="pill"><rect x="3" y="3" width="554" height="114" rx="57"/></clipPath>
+    <style>
+      .bt { font: 800 34px 'Segoe UI', 'Inter', -apple-system, 'Helvetica Neue', Arial, sans-serif; fill: #f0f6fc; letter-spacing: -0.3px; }
+      .bs { font: 500 21px 'Cascadia Code', 'Consolas', 'SFMono-Regular', 'Menlo', 'DejaVu Sans Mono', monospace; fill: #8b949e; }
+    </style>
+  </defs>
+  <rect x="3" y="3" width="554" height="114" rx="57" fill="url(#bg)"/>
+  <g clip-path="url(#pill)">
+    <rect x="-200" y="0" width="200" height="120" fill="url(#shine)" transform="skewX(-20)">
+      <animate attributeName="x" values="-260;620;620" keyTimes="0;0.45;1" dur="4s" begin="0s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+  <rect x="3" y="3" width="554" height="114" rx="57" fill="none" stroke="url(#g)" stroke-width="4"/>
+  <rect x="3" y="3" width="554" height="114" rx="57" fill="none" stroke="url(#g)" stroke-width="10" opacity="0.2">
+    <animate attributeName="opacity" values="0.08;0.3;0.08" dur="2.6s" begin="0s" repeatCount="indefinite"/>
+  </rect>
+  <circle cx="64" cy="60.0" r="36" fill="url(#g)" opacity="0.16"/>
+  <g transform="translate(64 60.0)"><rect x="-18" y="-13" width="36" height="26" rx="4" fill="none" stroke="#f0f6fc" stroke-width="3"/>
+    <path d="M-16 -10 L0 3 L16 -10" fill="none" stroke="#f0f6fc" stroke-width="3" stroke-linejoin="round"/></g>
+  <text class="bt" x="120" y="56">Hire me</text>
+  <text class="bs" x="121" y="88">hbrajpura110@gmail.com</text>
+</svg>

@@ -1,4 +1,4 @@
-// Builds dist/stats.svg and dist/langs.svg for the profile README.
+// Builds dist/stats.svg, dist/langs.svg and dist/activity.svg for the profile README.
 // Runs in GitHub Actions (see .github/workflows/profile-cards.yml) with the
 // workflow's GITHUB_TOKEN. No dependencies: Node 20+ only.
 //
@@ -13,6 +13,7 @@ const OUT = "dist";
 
 const QUERY = `query($login: String!) {
   user(login: $login) {
+    id
     repositories(ownerAffiliations: OWNER, privacy: PUBLIC, isFork: false, first: 100) {
       totalCount
       nodes {
@@ -34,19 +35,45 @@ const QUERY = `query($login: String!) {
   }
 }`;
 
-async function load() {
-  const i = process.argv.indexOf("--mock");
-  if (i !== -1) return JSON.parse(readFileSync(process.argv[i + 1], "utf8"));
+const ACTIVITY_QUERY = `query($login: String!, $id: ID!) {
+  user(login: $login) {
+    repositories(ownerAffiliations: OWNER, privacy: PUBLIC, isFork: false, first: 8, orderBy: { field: PUSHED_AT, direction: DESC }) {
+      nodes {
+        name
+        defaultBranchRef {
+          target {
+            ... on Commit {
+              history(first: 8, author: { id: $id }) { nodes { messageHeadline committedDate } }
+            }
+          }
+        }
+      }
+    }
+    pullRequests(first: 10, states: MERGED, orderBy: { field: UPDATED_AT, direction: DESC }) {
+      nodes { title mergedAt repository { name isPrivate } }
+    }
+  }
+}`;
+
+async function gql(query, variables) {
   const token = process.env.GITHUB_TOKEN;
   if (!token) throw new Error("GITHUB_TOKEN is not set");
   const res = await fetch("https://api.github.com/graphql", {
     method: "POST",
     headers: { Authorization: `bearer ${token}`, "Content-Type": "application/json", "User-Agent": "profile-cards" },
-    body: JSON.stringify({ query: QUERY, variables: { login: LOGIN } }),
+    body: JSON.stringify({ query, variables }),
   });
   const json = await res.json();
   if (!res.ok || json.errors) throw new Error(`GraphQL error: ${JSON.stringify(json.errors ?? json)}`);
   return json.data;
+}
+
+async function load() {
+  const i = process.argv.indexOf("--mock");
+  if (i !== -1) return JSON.parse(readFileSync(process.argv[i + 1], "utf8"));
+  const data = await gql(QUERY, { login: LOGIN });
+  const act = await gql(ACTIVITY_QUERY, { login: LOGIN, id: data.user.id });
+  return { ...data, activity: act.user };
 }
 
 function summarise(data) {
@@ -215,9 +242,112 @@ function langsCard(s) {
   return frame({ label, title: "Most used languages", body: body + mix });
 }
 
+// ---------------------------------------------------------------- recent activity
+
+function recentActivity(data, limit = 6) {
+  const a = data.activity;
+  if (!a) return [];
+  const items = [];
+  const prTitles = new Set();
+  for (const p of a.pullRequests.nodes) {
+    if (!p.mergedAt || p.repository.isPrivate || EXCLUDE_REPOS.has(p.repository.name.toLowerCase())) continue;
+    prTitles.add(`${p.repository.name}\n${p.title}`);
+    items.push({ kind: "pr", repo: p.repository.name, text: p.title, date: p.mergedAt });
+  }
+  for (const r of a.repositories.nodes) {
+    if (EXCLUDE_REPOS.has(r.name.toLowerCase())) continue;
+    for (const c of r.defaultBranchRef?.target?.history?.nodes ?? []) {
+      if (/^Merge (pull request|branch|remote)/i.test(c.messageHeadline)) continue;
+      if (prTitles.has(`${r.name}\n${c.messageHeadline}`)) continue;
+      items.push({ kind: "commit", repo: r.name, text: c.messageHeadline, date: c.committedDate });
+    }
+  }
+  items.sort((x, y) => y.date.localeCompare(x.date));
+  // keep some variety: at most 3 rows from any one repo
+  const perRepo = new Map();
+  const out = [];
+  for (const it of items) {
+    const n = perRepo.get(it.repo) ?? 0;
+    if (n >= 3) continue;
+    perRepo.set(it.repo, n + 1);
+    out.push(it);
+    if (out.length === limit) break;
+  }
+  return out;
+}
+
+function ago(iso) {
+  const d = (Date.now() - Date.parse(iso)) / 86400000;
+  if (d < 1) return "today";
+  if (d < 2) return "yesterday";
+  if (d < 7) return `${Math.floor(d)} days ago`;
+  if (d < 30) { const w = Math.floor(d / 7); return w === 1 ? "1 week ago" : `${w} weeks ago`; }
+  if (d < 365) { const m = Math.floor(d / 30); return m === 1 ? "1 month ago" : `${m} months ago`; }
+  const y = Math.floor(d / 365);
+  return y === 1 ? "1 year ago" : `${y} years ago`;
+}
+
+const clip = (t, n) => (t.length > n ? `${t.slice(0, n - 1).trimEnd()}…` : t);
+
+function activityCard(items) {
+  const AW = 1200, top = 104, step = 52;
+  const AH = Math.max(top + Math.max(items.length, 1) * step - 4, 200);
+  const rows = items.map((it, i) => {
+    const y = top + i * step;
+    const pr = it.kind === "pr";
+    const col = pr ? "#a78bfa" : "#22d3ee";
+    const repo = clip(it.repo, 28);
+    const pw = repo.length * 9.1 + 26;
+    const dot = pr
+      ? `<circle cx="48" cy="${y - 6}" r="8" fill="${col}"/><path d="M44.5 ${y - 6} L47 ${y - 3.5} L51.5 ${y - 9}" fill="none" stroke="#0d1117" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`
+      : `<circle cx="48" cy="${y - 6}" r="7" fill="#0d1117" stroke="${col}" stroke-width="3"/>`;
+    const pulse = i === 0
+      ? `<circle cx="48" cy="${y - 6}" r="8" fill="none" stroke="${col}" stroke-width="2"><animate attributeName="r" values="8;16" dur="2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.7;0" dur="2s" repeatCount="indefinite"/></circle>`
+      : "";
+    return `<g class="rise" style="animation-delay: ${(0.2 + i * 0.12).toFixed(2)}s">
+    ${pulse}${dot}
+    <rect x="76" y="${y - 22}" width="${pw.toFixed(0)}" height="30" rx="15" fill="#161b22" stroke="#30363d"/>
+    <text class="rp" x="${(76 + pw / 2).toFixed(0)}" y="${y - 2}" text-anchor="middle">${esc(repo)}</text>
+    <text class="ms" x="374" y="${y - 1}">${pr ? `<tspan fill="${col}" font-weight="700">Merged PR</tspan><tspan fill="#6e7681" dx="9">·</tspan><tspan dx="9">${esc(clip(it.text, 58))}</tspan>` : esc(clip(it.text, 68))}</text>
+    <text class="ag" x="${AW - 32}" y="${y - 1}" text-anchor="end">${esc(ago(it.date))}</text>
+  </g>`;
+  }).join("\n  ");
+  const lineEnd = top + (items.length - 1) * step - 6;
+  const timeline = items.length > 1
+    ? `<line x1="48" y1="${top - 6}" x2="48" y2="${lineEnd}" stroke="#30363d" stroke-width="2" stroke-dasharray="${lineEnd - top + 6}" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" from="${lineEnd - top + 6}" to="0" dur="1.2s" fill="freeze"/></line>`
+    : "";
+  const body = items.length ? `${timeline}\n  ${rows}` : `<text class="ms" x="32" y="130">No public activity yet</text>`;
+  const label = `Recent activity: ${items.map((it) => `${it.kind === "pr" ? "merged PR" : "commit"} in ${it.repo}: ${it.text} (${ago(it.date)})`).join("; ")}.`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${AW}" height="${AH}" viewBox="0 0 ${AW} ${AH}" role="img" aria-label="${esc(label)}">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1117"/><stop offset="1" stop-color="#131a2a"/></linearGradient>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22d3ee"/><stop offset="0.5" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472b6"/></linearGradient>
+    <clipPath id="frame"><rect width="${AW}" height="${AH}" rx="18"/></clipPath>
+    <style>
+      .ti { font: 800 24px ${SANS}; fill: #f0f6fc; letter-spacing: -0.2px; }
+      .up { font: 500 14px ${MONO}; fill: #6e7681; }
+      .rp { font: 500 15px ${MONO}; fill: #c9d1d9; }
+      .ms { font: 400 18px ${SANS}; fill: #c9d1d9; }
+      .ag { font: 500 15px ${MONO}; fill: #8b949e; }
+      .rise { animation: rise 0.7s ease-out both; }
+      @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+      @media (prefers-reduced-motion: reduce) { .rise { animation: none; } }
+    </style>
+  </defs>
+  <g clip-path="url(#frame)"><rect width="${AW}" height="${AH}" fill="url(#bg)"/><rect width="${AW}" height="3" fill="url(#g)"/></g>
+  <rect x="0.75" y="0.75" width="${AW - 1.5}" height="${AH - 1.5}" rx="17.5" fill="none" stroke="#30363d" stroke-width="1.5"/>
+  <text class="ti" x="32" y="52">Recent activity</text>
+  <text class="up" x="${AW - 32}" y="51" text-anchor="end">updated ${esc(updated)}</text>
+  ${body}
+</svg>
+`;
+}
+
 const data = await load();
 const s = summarise(data);
 mkdirSync(OUT, { recursive: true });
 writeFileSync(`${OUT}/stats.svg`, statsCard(s));
 writeFileSync(`${OUT}/langs.svg`, langsCard(s));
-console.log(JSON.stringify({ ...s, top: s.top.map((l) => `${l.name} ${l.pct.toFixed(1)}%`) }));
+const recent = recentActivity(data);
+writeFileSync(`${OUT}/activity.svg`, activityCard(recent));
+console.log(JSON.stringify({ ...s, top: s.top.map((l) => `${l.name} ${l.pct.toFixed(1)}%`), recent: recent.map((r) => `${r.kind} ${r.repo}: ${r.text}`) }));

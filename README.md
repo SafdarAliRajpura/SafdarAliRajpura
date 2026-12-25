@@ -1,6 +1,12 @@
 <img src="assets/header.svg" alt="Hi there, I'm Safdar Ali Rajpura: full-stack developer building AI-powered web apps" width="100%">
 
-<img src="assets/about.svg" alt="Terminal: Safdar Ali Rajpura, full-stack developer in Ahmedabad, India. Final-year Integrated MCA at LJ University and MERN Stack Developer Intern at Brainy Beam. Stack: React, Next.js, Node, Express, FastAPI, MongoDB, LangChain, RAG. Open to full-time roles (2027), internships, freelance and open source. Off hours: gym, football, CS2." width="100%">
+<img src="assets/about.svg" alt="Terminal: Safdar Ali Rajpura, full-stack developer in Ahmedabad, India. Final-year Integrated MCA at LJ University and MERN Stack Developer Intern at Brainy Beam, currently rebuilding HireNGO there. Stack: React, Next.js, Node, Express, FastAPI, MongoDB, LangChain, RAG. Open to full-time roles (2027), internships, freelance and open source. Off hours: gym, football, CS2." width="100%">
+
+<p align="center">
+  <a href="mailto:hbrajpura110@gmail.com?subject=Let%27s%20work%20together"><img src="assets/buttons/hire.svg" alt="Hire me: hbrajpura110@gmail.com" width="290"></a>
+  &nbsp;
+  <a href="https://www.linkedin.com/in/safdarrajpura/"><img src="assets/buttons/linkedin.svg" alt="Let's connect on LinkedIn" width="290"></a>
+</p>
 
 <img src="assets/headings/projects.svg" alt="Featured projects" width="100%">
 
@@ -9,6 +15,15 @@
   <a href="https://github.com/SafdarAliRajpura/explainit"><img src="assets/projects/explainit.svg" alt="ExplainIT: turns any topic into a grounded, illustrated 3-panel comic with RAG, narration and an AI tutor. FastAPI, LangChain, FAISS, Gemini, React." width="49%"></a>
   <a href="https://github.com/SafdarAliRajpura/HireNGO"><img src="assets/projects/hirengo.svg" alt="HireNGO: connects NGOs with job seekers and volunteers. React, Tailwind, three.js, Express, MongoDB." width="49%"></a>
   <a href="https://github.com/SafdarAliRajpura/Responsive-Turf-Booking-Site"><img src="assets/projects/turfx.svg" alt="TurfX: book sports turfs, pay with Razorpay and run knockout tournaments. React, Tailwind, Express, MongoDB, Razorpay." width="49%"></a>
+</p>
+
+<img src="assets/headings/previews.svg" alt="See them in action" width="100%">
+
+<p align="center">
+  <a href="https://artbid-tau.vercel.app"><img src="assets/previews/artbid.gif" alt="ArtBid demo: the spotlit gallery, the WebGL 3D gallery and a live auction countdown" width="49%"></a>
+  <a href="https://github.com/SafdarAliRajpura/explainit"><img src="assets/previews/explainit.gif" alt="ExplainIT demo: typing a topic and getting a 3-panel comic explainer" width="49%"></a>
+  <a href="https://hirengo.onrender.com"><img src="assets/previews/hirengo.gif" alt="HireNGO home page switching between dark and light themes" width="49%"></a>
+  <a href="https://github.com/SafdarAliRajpura/Responsive-Turf-Booking-Site"><img src="assets/previews/turfx.gif" alt="TurfX demo: finding a turf, picking a slot and planning a match" width="49%"></a>
 </p>
 
 <p align="center">
@@ -32,12 +47,18 @@
   <img src="https://img.shields.io/badge/Razorpay-161b22?style=for-the-badge&logo=razorpay&logoColor=f472b6" alt="Razorpay">
 </p>
 
+<img src="assets/headings/certs.svg" alt="Certifications" width="100%">
+
+<a href="https://www.linkedin.com/in/safdarrajpura/details/certifications/"><img src="assets/certifications.svg" alt="Certifications: Google UX Design (Google); High-Fidelity Prototyping (Figma); Python and JavaScript (University of Michigan); SQL (IBM); Generative AI for Software Development (Coursera, 2026)" width="100%"></a>
+
 <img src="assets/headings/activity.svg" alt="GitHub activity" width="100%">
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/SafdarAliRajpura/SafdarAliRajpura/output/stats.svg" alt="GitHub stats: contributions in the last year, current and longest streak, commits and pull requests" width="49%">
   <img src="https://raw.githubusercontent.com/SafdarAliRajpura/SafdarAliRajpura/output/langs.svg" alt="Most used languages across my public repositories" width="49%">
 </p>
+
+<img src="https://raw.githubusercontent.com/SafdarAliRajpura/SafdarAliRajpura/output/activity.svg" alt="Recent activity: my latest commits and merged pull requests across public repositories" width="100%">
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SafdarAliRajpura/SafdarAliRajpura/output/snake-dark.svg">
