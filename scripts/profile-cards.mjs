@@ -43,7 +43,7 @@ const ACTIVITY_QUERY = `query($login: String!, $id: ID!) {
         defaultBranchRef {
           target {
             ... on Commit {
-              history(first: 8, author: { id: $id }) { nodes { messageHeadline committedDate } }
+              history(first: 12, author: { id: $id }) { nodes { messageHeadline committedDate associatedPullRequests(first: 1) { totalCount } } }
             }
           }
         }
@@ -259,6 +259,8 @@ function recentActivity(data, limit = 6) {
     for (const c of r.defaultBranchRef?.target?.history?.nodes ?? []) {
       if (/^Merge (pull request|branch|remote)/i.test(c.messageHeadline)) continue;
       if (prTitles.has(`${r.name}\n${c.messageHeadline}`)) continue;
+      // commits that came in through a pull request are already shown as that PR
+      if (c.associatedPullRequests?.totalCount > 0 || /\(#\d+\)$/.test(c.messageHeadline)) continue;
       items.push({ kind: "commit", repo: r.name, text: c.messageHeadline, date: c.committedDate });
     }
   }
@@ -276,10 +278,13 @@ function recentActivity(data, limit = 6) {
   return out;
 }
 
+// count calendar days in India time, so a run just after midnight says "yesterday"
+const istDay = (t) => Math.floor((t + 5.5 * 3600000) / 86400000);
+
 function ago(iso) {
-  const d = (Date.now() - Date.parse(iso)) / 86400000;
-  if (d < 1) return "today";
-  if (d < 2) return "yesterday";
+  const d = istDay(Date.now()) - istDay(Date.parse(iso));
+  if (d <= 0) return "today";
+  if (d === 1) return "yesterday";
   if (d < 7) return `${Math.floor(d)} days ago`;
   if (d < 30) { const w = Math.floor(d / 7); return w === 1 ? "1 week ago" : `${w} weeks ago`; }
   if (d < 365) { const m = Math.floor(d / 30); return m === 1 ? "1 month ago" : `${m} months ago`; }
