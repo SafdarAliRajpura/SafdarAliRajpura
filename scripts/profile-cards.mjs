@@ -244,6 +244,9 @@ function langsCard(s) {
 
 // ---------------------------------------------------------------- recent activity
 
+// "docs: Shorter README; move…" and the PR "Shorter README; move…" are the same change
+const norm = (t) => t.replace(/^\w+(\([^)]*\))?!?:\s*/, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().slice(0, 28);
+
 function recentActivity(data, limit = 6) {
   const a = data.activity;
   if (!a) return [];
@@ -251,14 +254,14 @@ function recentActivity(data, limit = 6) {
   const prTitles = new Set();
   for (const p of a.pullRequests.nodes) {
     if (!p.mergedAt || p.repository.isPrivate || EXCLUDE_REPOS.has(p.repository.name.toLowerCase())) continue;
-    prTitles.add(`${p.repository.name}\n${p.title}`);
+    prTitles.add(`${p.repository.name}\n${norm(p.title)}`);
     items.push({ kind: "pr", repo: p.repository.name, text: p.title, date: p.mergedAt });
   }
   for (const r of a.repositories.nodes) {
     if (EXCLUDE_REPOS.has(r.name.toLowerCase())) continue;
     for (const c of r.defaultBranchRef?.target?.history?.nodes ?? []) {
       if (/^Merge (pull request|branch|remote)/i.test(c.messageHeadline)) continue;
-      if (prTitles.has(`${r.name}\n${c.messageHeadline}`)) continue;
+      if (prTitles.has(`${r.name}\n${norm(c.messageHeadline)}`)) continue;
       // commits that came in through a pull request are already shown as that PR
       if (c.associatedPullRequests?.totalCount > 0 || /\(#\d+\)$/.test(c.messageHeadline)) continue;
       items.push({ kind: "commit", repo: r.name, text: c.messageHeadline, date: c.committedDate });
