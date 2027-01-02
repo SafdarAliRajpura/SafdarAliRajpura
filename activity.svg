@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="412" viewBox="0 0 1200 412" role="img" aria-label="Recent activity: commit in HireNGO: Send &quot;Partner with us&quot; to the contact form (4 days ago); commit in HireNGO: Put Internships and Fellowships in the navbar, FAQ and Contact in the… (4 days ago); commit in HireNGO: Match the Privacy Policy version to its new date (4 days ago); merged PR in explainit: Add team and deployment sections; let a deployed frontend reach the API (1 week ago); merged PR in WasteLens-AI: Fix the README, the model path and the setup files (1 week ago); merged PR in TruthLens-AI: Fix the README and stop committing feedback data (1 week ago).">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1117"/><stop offset="1" stop-color="#131a2a"/></linearGradient>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22d3ee"/><stop offset="0.5" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472b6"/></linearGradient>
+    <clipPath id="frame"><rect width="1200" height="412" rx="18"/></clipPath>
+    <style>
+      .ti { font: 800 24px 'Segoe UI', 'Inter', -apple-system, 'Helvetica Neue', Arial, sans-serif; fill: #f0f6fc; letter-spacing: -0.2px; }
+      .up { font: 500 14px 'Cascadia Code', 'Consolas', 'SFMono-Regular', 'Menlo', 'DejaVu Sans Mono', monospace; fill: #6e7681; }
+      .rp { font: 500 15px 'Cascadia Code', 'Consolas', 'SFMono-Regular', 'Menlo', 'DejaVu Sans Mono', monospace; fill: #c9d1d9; }
+      .ms { font: 400 18px 'Segoe UI', 'Inter', -apple-system, 'Helvetica Neue', Arial, sans-serif; fill: #c9d1d9; }
+      .ag { font: 500 15px 'Cascadia Code', 'Consolas', 'SFMono-Regular', 'Menlo', 'DejaVu Sans Mono', monospace; fill: #8b949e; }
+      .rise { animation: rise 0.7s ease-out both; }
+      @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+      @media (prefers-reduced-motion: reduce) { .rise { animation: none; } }
+    </style>
+  </defs>
+  <g clip-path="url(#frame)"><rect width="1200" height="412" fill="url(#bg)"/><rect width="1200" height="3" fill="url(#g)"/></g>
+  <rect x="0.75" y="0.75" width="1198.5" height="410.5" rx="17.5" fill="none" stroke="#30363d" stroke-width="1.5"/>
+  <text class="ti" x="32" y="52">Recent activity</text>
+  <text class="up" x="1168" y="51" text-anchor="end">updated 2 Jan 2027</text>
+  <line x1="48" y1="98" x2="48" y2="358" stroke="#30363d" stroke-width="2" stroke-dasharray="260" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" from="260" to="0" dur="1.2s" fill="freeze"/></line>
+  <g class="rise" style="animation-delay: 0.20s">
+    <circle cx="48" cy="98" r="8" fill="none" stroke="#22d3ee" stroke-width="2"><animate attributeName="r" values="8;16" dur="2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.7;0" dur="2s" repeatCount="indefinite"/></circle><circle cx="48" cy="98" r="7" fill="#0d1117" stroke="#22d3ee" stroke-width="3"/>
+    <rect x="76" y="82" width="90" height="30" rx="15" fill="#161b22" stroke="#30363d"/>
+    <text class="rp" x="121" y="102" text-anchor="middle">HireNGO</text>
+    <text class="ms" x="374" y="103">Send &quot;Partner with us&quot; to the contact form</text>
+    <text class="ag" x="1168" y="103" text-anchor="end">4 days ago</text>
+  </g>
+  <g class="rise" style="animation-delay: 0.32s">
+    <circle cx="48" cy="150" r="7" fill="#0d1117" stroke="#22d3ee" stroke-width="3"/>
+    <rect x="76" y="134" width="90" height="30" rx="15" fill="#161b22" stroke="#30363d"/>
+    <text class="rp" x="121" y="154" text-anchor="middle">HireNGO</text>
+    <text class="ms" x="374" y="155">Put Internships and Fellowships in the navbar, FAQ and Contact in t…</text>
+    <text class="ag" x="1168" y="155" text-anchor="end">4 days ago</text>
+  </g>
+  <g class="rise" style="animation-delay: 0.44s">
+    <circle cx="48" cy="202" r="7" fill="#0d1117" stroke="#22d3ee" stroke-width="3"/>
+    <rect x="76" y="186" width="90" height="30" rx="15" fill="#161b22" stroke="#30363d"/>
+    <text class="rp" x="121" y="206" text-anchor="middle">HireNGO</text>
+    <text class="ms" x="374" y="207">Match the Privacy Policy version to its new date</text>
+    <text class="ag" x="1168" y="207" text-anchor="end">4 days ago</text>
+  </g>
+  <g class="rise" style="animation-delay: 0.56s">
+    <circle cx="48" cy="254" r="8" fill="#a78bfa"/><path d="M44.5 254 L47 256.5 L51.5 251" fill="none" stroke="#0d1117" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="76" y="238" width="108" height="30" rx="15" fill="#161b22" stroke="#30363d"/>
+    <text class="rp" x="130" y="258" text-anchor="middle">explainit</text>
+    <text class="ms" x="374" y="259"><tspan fill="#a78bfa" font-weight="700">Merged PR</tspan><tspan fill="#6e7681" dx="9">·</tspan><tspan dx="9">Add team and deployment sections; let a deployed frontend…</tspan></text>
+    <text class="ag" x="1168" y="259" text-anchor="end">1 week ago</text>
+  </g>
+  <g class="rise" style="animation-delay: 0.68s">
+    <circle cx="48" cy="306" r="8" fill="#a78bfa"/><path d="M44.5 306 L47 308.5 L51.5 303" fill="none" stroke="#0d1117" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="76" y="290" width="135" height="30" rx="15" fill="#161b22" stroke="#30363d"/>
+    <text class="rp" x="144" y="310" text-anchor="middle">WasteLens-AI</text>
+    <text class="ms" x="374" y="311"><tspan fill="#a78bfa" font-weight="700">Merged PR</tspan><tspan fill="#6e7681" dx="9">·</tspan><tspan dx="9">Fix the README, the model path and the setup files</tspan></text>
+    <text class="ag" x="1168" y="311" text-anchor="end">1 week ago</text>
+  </g>
+  <g class="rise" style="animation-delay: 0.80s">
+    <circle cx="48" cy="358" r="8" fill="#a78bfa"/><path d="M44.5 358 L47 360.5 L51.5 355" fill="none" stroke="#0d1117" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="76" y="342" width="135" height="30" rx="15" fill="#161b22" stroke="#30363d"/>
+    <text class="rp" x="144" y="362" text-anchor="middle">TruthLens-AI</text>
+    <text class="ms" x="374" y="363"><tspan fill="#a78bfa" font-weight="700">Merged PR</tspan><tspan fill="#6e7681" dx="9">·</tspan><tspan dx="9">Fix the README and stop committing feedback data</tspan></text>
+    <text class="ag" x="1168" y="363" text-anchor="end">1 week ago</text>
+  </g>
+</svg>
